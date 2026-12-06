@@ -1,0 +1,17 @@
+{
+  "name": "Roast Rater",
+  "short_name": "Roast Rater",
+  "description": "A lovingly opinionated league table of roast dinners.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#263a31",
+  "icons": [
+    {
+      "src": "./roast-rater.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

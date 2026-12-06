@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#263a31">
+    <meta name="description" content="A lovingly opinionated league table of roast dinners.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./roast-rater.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Roast Rater</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Roast Rater home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Roast Rater</span>
+      </a>
+      <a class="top-link" href="#add-rating">Rate a roast <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The Sunday lunch scoreboard</p>
+          <h1>Gravy matters.<br><em>We have the scores.</em></h1>
+          <p class="hero-intro">A running record of the roasts worth talking about — and the ones that needed more gravy.</p>
+          <a class="button button-light" href="#league">See the league table <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-stamp" aria-label="Six categories, one verdict">
+          <span class="stamp-top">SIX CATEGORIES</span>
+          <span class="stamp-score">30</span>
+          <span class="stamp-bottom">POINTS UP FOR GRABS</span>
+          <span class="stamp-star" aria-hidden="true">✳</span>
+        </div>
+      </section>
+
+      <section class="content-section league-section" id="league">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The standings</p>
+            <h2>League table</h2>
+          </div>
+          <span class="section-note">Average of six categories · total out of 30.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Rank</th><th scope="col">The roast</th><th scope="col" class="score-column">Average</th></tr>
+            </thead>
+            <tbody id="league-table"></tbody>
+          </table>
+        </div>
+        <p class="local-explainer"><span class="local-dot"></span> New ratings you add are saved only in this browser, not on the public site.</p>
+      </section>
+
+      <section class="content-section visits-section" id="visits">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Every plate has a story</p>
+            <h2>Roast notes</h2>
+          </div>
+          <span class="section-note" id="visit-count"></span>
+        </div>
+        <div class="roast-grid" id="roast-grid"></div>
+      </section>
+
+      <section class="content-section upcoming-section" id="upcoming-section">
+        <div class="upcoming-card">
+          <span class="upcoming-icon" aria-hidden="true">✳</span>
+          <div>
+            <p class="eyebrow">Next on the menu</p>
+            <h2 id="upcoming-name">Weavers Shed</h2>
+            <p id="upcoming-location">TBD — awaiting its moment of truth.</p>
+          </div>
+          <span class="coming-soon">TO BE RATED</span>
+        </div>
+      </section>
+
+      <section class="content-section add-section" id="add-rating">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The next verdict</p>
+            <h2>Rate a roast</h2>
+          </div>
+          <span class="section-note">Saved on this device only</span>
+        </div>
+        <p class="form-intro">Agree on one score together. Your new rating stays on this device and will appear here in this browser only.</p>
+        <form id="rating-form">
+          <div class="venue-fields">
+            <label class="field-label">Restaurant
+              <input name="venue" type="text" maxlength="80" placeholder="e.g. The Sunday Table" required>
+            </label>
+            <label class="field-label">Town or city
+              <input name="location" type="text" maxlength="80" placeholder="e.g. Leeds" required>
+            </label>
+            <label class="field-label date-field">Date
+              <input name="date" type="date">
+            </label>
+          </div>
+          <div class="rating-fields" id="rating-fields"></div>
+          <div class="form-actions">
+            <button class="button button-dark" type="submit">Save this roast <span aria-hidden="true">↗</span></button>
+            <button class="button button-outline" id="backup-button" type="button">Download local backup</button>
+          </div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">R</span><span>Roast Rater</span></a>
+      <p>Made for people who take their roasties seriously.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+      }
+    </script>
+  </body>
+</html>
